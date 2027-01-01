@@ -12,9 +12,10 @@ def check_registered_tools() -> dict[str,str | None]:
 
 def get_tool_status() -> dict[str, dict[str, str | bool | None]]:
     status = {}
+    paths = check_registered_tools()
 
     for tool, info in TOOL_REGISTRY.items():
-        path = check_tool(tool)
+        path = paths.get(tool)
 
         status[tool] = {
             "name": info["name"],
